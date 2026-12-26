@@ -1,0 +1,271 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-line: var(--line);
+  --color-device: var(--device-frame);
+  --color-device-edge: var(--device-edge);
+  --color-device-stand: var(--device-stand);
+  --color-device-stand-dark: var(--device-stand-dark);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+
+:root {
+  --radius: 0.375rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0 0 0);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.38 0 0);
+  --accent: oklch(0.95 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.205 0 0);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.87 0 0);
+  --ring: oklch(0.205 0 0);
+  --line: oklch(0.708 0 0);
+  --chart-1: oklch(0.205 0 0);
+  --chart-2: oklch(0.4 0 0);
+  --chart-3: oklch(0.55 0 0);
+  --chart-4: oklch(0.708 0 0);
+  --chart-5: oklch(0.87 0 0);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.95 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.205 0 0);
+
+  /* One continuous monochrome wash behind the whole public page. */
+  --gradient-page:
+    radial-gradient(110% 28% at 88% 0%, oklch(0.9 0 0 / 0.9), transparent 62%),
+    radial-gradient(90% 22% at 0% 34%, oklch(0.84 0 0 / 0.75), transparent 66%),
+    radial-gradient(95% 22% at 100% 66%, oklch(0.99 0 0 / 0.9), transparent 66%),
+    linear-gradient(
+      180deg,
+      oklch(1 0 0) 0%,
+      oklch(0.97 0 0) 22%,
+      oklch(0.922 0 0) 50%,
+      oklch(0.95 0 0) 72%,
+      oklch(0.8 0 0) 100%
+    );
+  --spotlight: oklch(1 0 0 / 0.85);
+
+  --device-frame: oklch(0.205 0 0);
+  --device-edge: oklch(0.4 0 0);
+  --device-stand: oklch(0.62 0 0);
+  --device-stand-dark: oklch(0.4 0 0);
+  --gradient-screen: linear-gradient(160deg, oklch(0.97 0 0), oklch(0.89 0 0));
+  --shadow-device: 0 40px 70px -35px oklch(0 0 0 / 0.45), 0 12px 24px -16px oklch(0 0 0 / 0.3);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(1 0 0);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(1 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.27 0 0);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.27 0 0);
+  --muted-foreground: oklch(0.75 0 0);
+  --accent: oklch(0.27 0 0);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(1 0 0);
+  --destructive-foreground: oklch(0.205 0 0);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 20%);
+  --ring: oklch(1 0 0);
+  --line: oklch(0.55 0 0);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Small tracked caption used for section labels and meta text. */
+@utility text-label {
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+/* Fluid size of the brand wordmark: fills the width without overflowing. */
+@utility text-wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 15.4vw, 19rem);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  background: linear-gradient(135deg, #1FBC9C, #222F3D, #DDE6E8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility bg-page-gradient {
+  background-image: var(--gradient-page);
+}
+
+@utility bg-screen {
+  background-image: var(--gradient-screen);
+}
+
+@utility shadow-device {
+  box-shadow: var(--shadow-device);
+}
+
+/* Cursor-following highlight; --mx/--my are set by the card on pointer move. */
+@utility spotlight {
+  background: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 50%), var(--spotlight), transparent 70%);
+}
+
+@keyframes scroll-hint {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(250%);
+  }
+}
+.service-01 {
+background:radial-gradient(at 41.58158177227346% 18.191058421866757%, hsla(94.14225941422593, 100%, 46.86274509803921%, 1) 0%, hsla(94.14225941422593, 100%, 46.86274509803921%, 0) 100%), radial-gradient(at 50.37047171385522% 69.07222154811666%, hsla(34.28571428571429, 100%, 51.9607843137255%, 1) 0%, hsla(34.28571428571429, 100%, 51.9607843137255%, 0) 100%), radial-gradient(at 25.5739383763955% 30.088515247122228%, hsla(94.14225941422593, 100%, 46.86274509803921%, 1) 0%, hsla(94.14225941422593, 100%, 46.86274509803921%, 0) 100%), radial-gradient(at 54.188450851170685% 1.957671628298674%, hsla(34.28571428571429, 100%, 51.9607843137255%, 1) 0%, hsla(34.28571428571429, 100%, 51.9607843137255%, 0) 100%), radial-gradient(at 49.27692217666863% 95.51818005073149%, hsla(94.14225941422593, 100%, 46.86274509803921%, 1) 0%, hsla(94.14225941422593, 100%, 46.86274509803921%, 0) 100%), radial-gradient(at 94.35179639818152% 23.50961439009316%, hsla(34.28571428571429, 100%, 51.9607843137255%, 1) 0%, hsla(34.28571428571429, 100%, 51.9607843137255%, 0) 100%);
+}
+
+.service-02 {
+background:radial-gradient(at 48.39106051643256% 36.918513525102%, hsla(40.285714285714306, 49.29577464788731%, 72.15686274509804%, 1) 0%, hsla(40.285714285714306, 49.29577464788731%, 72.15686274509804%, 0) 100%), radial-gradient(at 15.75414732084921% 9.084756578888609%, hsla(234, 87.3015873015873%, 49.411764705882355%, 1) 0%, hsla(234, 87.3015873015873%, 49.411764705882355%, 0) 100%), radial-gradient(at 43.688906819349384% 42.26927693043721%, hsla(25.185185185185187, 94.1860465116279%, 33.72549019607843%, 1) 0%, hsla(25.185185185185187, 94.1860465116279%, 33.72549019607843%, 0) 100%), radial-gradient(at 88.81560452662033% 69.8499905940908%, hsla(277.09090909090907, 30.386740331491712%, 35.490196078431374%, 1) 0%, hsla(277.09090909090907, 30.386740331491712%, 35.490196078431374%, 0) 100%), radial-gradient(at 16.912278330333287% 86.103453366101%, hsla(165.8823529411765, 39.53488372093024%, 74.70588235294117%, 1) 0%, hsla(165.8823529411765, 39.53488372093024%, 74.70588235294117%, 0) 100%), radial-gradient(at 75.1409665297466% 36.920560140533645%, hsla(40.285714285714306, 49.29577464788731%, 72.15686274509804%, 1) 0%, hsla(40.285714285714306, 49.29577464788731%, 72.15686274509804%, 0) 100%);
+}
+
+.service-03 {
+background:radial-gradient(at 36.58788020482744% 58.914981876959914%, hsla(220.52631578947367, 79.16666666666666%, 71.76470588235294%, 1) 0%, hsla(220.52631578947367, 79.16666666666666%, 71.76470588235294%, 0) 100%), radial-gradient(at 82.31946162529904% 53.22496671715891%, hsla(131.00917431192659, 68.55345911949686%, 31.176470588235293%, 1) 0%, hsla(131.00917431192659, 68.55345911949686%, 31.176470588235293%, 0) 100%), radial-gradient(at 48.51861854465429% 99.24240441765%, hsla(220.52631578947367, 79.16666666666666%, 71.76470588235294%, 1) 0%, hsla(220.52631578947367, 79.16666666666666%, 71.76470588235294%, 0) 100%), radial-gradient(at 50.03466043868578% 49.0517076272946%, hsla(131.00917431192659, 68.55345911949686%, 31.176470588235293%, 1) 0%, hsla(131.00917431192659, 68.55345911949686%, 31.176470588235293%, 0) 100%), radial-gradient(at 68.56988395026445% 5.9962334785823685%, hsla(220.52631578947367, 79.16666666666666%, 71.76470588235294%, 1) 0%, hsla(220.52631578947367, 79.16666666666666%, 71.76470588235294%, 0) 100%), radial-gradient(at 33.174558698522596% 88.44974769895643%, hsla(131.00917431192659, 68.55345911949686%, 31.176470588235293%, 1) 0%, hsla(131.00917431192659, 68.55345911949686%, 31.176470588235293%, 0) 100%), radial-gradient(at 54.090984574126566% 8.376230961045705%, hsla(220.52631578947367, 79.16666666666666%, 71.76470588235294%, 1) 0%, hsla(220.52631578947367, 79.16666666666666%, 71.76470588235294%, 0) 100%), radial-gradient(at 41.84753972461519% 10.656614673236076%, hsla(131.00917431192659, 68.55345911949686%, 31.176470588235293%, 1) 0%, hsla(131.00917431192659, 68.55345911949686%, 31.176470588235293%, 0) 100%), radial-gradient(at 31.905065082381924% 77.5351796924544%, hsla(220.52631578947367, 79.16666666666666%, 71.76470588235294%, 1) 0%, hsla(220.52631578947367, 79.16666666666666%, 71.76470588235294%, 0) 100%), radial-gradient(at 80.12871899296987% 13.747167590856012%, hsla(131.00917431192659, 68.55345911949686%, 31.176470588235293%, 1) 0%, hsla(131.00917431192659, 68.55345911949686%, 31.176470588235293%, 0) 100%), radial-gradient(at 52.81207176468419% 62.5548431712451%, hsla(220.52631578947367, 79.16666666666666%, 71.76470588235294%, 1) 0%, hsla(220.52631578947367, 79.16666666666666%, 71.76470588235294%, 0) 100%), radial-gradient(at 94.03963453365644% 4.840141438187262%, hsla(131.00917431192659, 68.55345911949686%, 31.176470588235293%, 1) 0%, hsla(131.00917431192659, 68.55345911949686%, 31.176470588235293%, 0) 100%);
+}
+
+.service-04 {
+background:radial-gradient(at 18.705910674999203% 15.134840861604705%, hsla(2.526315789473693, 88.78504672897198%, 79.01960784313725%, 1) 0%, hsla(2.526315789473693, 88.78504672897198%, 79.01960784313725%, 0) 100%), radial-gradient(at 30.8112932366015% 75.6261221183719%, hsla(46.81318681318682, 60.264900662251655%, 70.3921568627451%, 1) 0%, hsla(46.81318681318682, 60.264900662251655%, 70.3921568627451%, 0) 100%), radial-gradient(at 38.48423830104502% 52.722552418335056%, hsla(152.8421052631579, 88.78504672897198%, 79.01960784313725%, 1) 0%, hsla(152.8421052631579, 88.78504672897198%, 79.01960784313725%, 0) 100%), radial-gradient(at 39.331314657444636% 12.077087191487678%, hsla(188.5106382978723, 90.9677419354839%, 69.6078431372549%, 1) 0%, hsla(188.5106382978723, 90.9677419354839%, 69.6078431372549%, 0) 100%), radial-gradient(at 87.37161537120681% 96.82127143816406%, hsla(212.8421052631579, 88.78504672897198%, 79.01960784313725%, 1) 0%, hsla(212.8421052631579, 88.78504672897198%, 79.01960784313725%, 0) 100%), radial-gradient(at 20.24758766249022% 10.69159510369133%, hsla(2.526315789473693, 88.78504672897198%, 79.01960784313725%, 1) 0%, hsla(2.526315789473693, 88.78504672897198%, 79.01960784313725%, 0) 100%), radial-gradient(at 52.693155228548584% 91.56020068404615%, hsla(46.81318681318682, 60.264900662251655%, 70.3921568627451%, 1) 0%, hsla(46.81318681318682, 60.264900662251655%, 70.3921568627451%, 0) 100%), radial-gradient(at 39.31237042190552% 82.475962981231%, hsla(152.8421052631579, 88.78504672897198%, 79.01960784313725%, 1) 0%, hsla(152.8421052631579, 88.78504672897198%, 79.01960784313725%, 0) 100%), radial-gradient(at 0.23338540354438386% 66.36092039470142%, hsla(188.5106382978723, 90.9677419354839%, 69.6078431372549%, 1) 0%, hsla(188.5106382978723, 90.9677419354839%, 69.6078431372549%, 0) 100%), radial-gradient(at 90.00899614523834% 37.55841078794306%, hsla(212.8421052631579, 88.78504672897198%, 79.01960784313725%, 1) 0%, hsla(212.8421052631579, 88.78504672897198%, 79.01960784313725%, 0) 100%), radial-gradient(at 69.53998133542414% 22.788540970406835%, hsla(2.526315789473693, 88.78504672897198%, 79.01960784313725%, 1) 0%, hsla(2.526315789473693, 88.78504672897198%, 79.01960784313725%, 0) 100%);
+}
+
+.service-card {
+ box-shadow: 0 10px 26px -16px rgb(0 0 0 / .24);
+ transition: transform .45s, box-shadow .45s;
+}
+@media (prefers-reduced-motion:no-preference) {
+ .service-card { animation: service-shadow 5s ease-in-out infinite alternate; }
+ .service-card:hover { transform: translateY(-4px); }
+}
+@keyframes service-shadow {
+ to { box-shadow: 0 22px 44px -14px rgb(0 0 0 / .38); }
+}
+@media (max-width: 640px) {
+ .text-wordmark { font-size: 14.3vw; }
+}
